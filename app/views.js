@@ -51,7 +51,7 @@ export function list(deals, filters, counts) {
     `<option value="">${all}</option>` +
     list.map((v) => `<option value="${escape(v)}"${v === cur ? ' selected' : ''}>${escape(v)}</option>`).join('');
   return `<h1>Black Friday deals 2026</h1>
-  <p class="lede">35 real deals, each checked at the store or in a deals source that names the store — with the sale price, the usual price, the discount and the time it was checked. Black Friday is Friday 27 November; most sales run through Cyber Monday, 30 November.</p>
+  <p class="lede">35 real deals, each checked at the store or in a deals source that names the store — with the sale price, the usual price, the discount and the time it was checked. Black Friday is Friday 27 November; most sales run through Cyber Monday, 30 November. Two products are also <a href="#/compare">compared across stores</a>, so you can see where the same product is cheapest.</p>
   ${statsBar(deals)}
   <section class="filters" aria-label="Search and filters">
     <label>Search <input id="q" type="search" placeholder="TV, AirPods, vacuum…" value="${escape(filters.q)}"></label>
@@ -81,7 +81,36 @@ export function list(deals, filters, counts) {
   <div class="grid" id="grid">${counts.shown ? counts.rows : '<p class="empty">No deal matches. Try clearing a filter.</p>'}</div>`;
 }
 
-export function dealPage(d) {
+export function comparePage(comparisons) {
+  const sections = comparisons.map((c) => {
+    const best = Math.min(...c.rows.map((r) => r.price));
+    const rows = c.rows.map((r) => {
+      const save = r.was - r.price;
+      const isBest = r.price === best && c.rows.length > 1 && c.rows.filter((x) => x.price === best).length === 1;
+      const tie = c.rows.filter((x) => x.price === best).length > 1;
+      return `<article class="compare-row">
+        <div class="card-top"><span class="store">${escape(r.store)}</span>${isBest ? '<span class="best">BEST PRICE</span>' : tie ? '<span class="best tie">SAME LOWEST PRICE</span>' : ''}</div>
+        <p class="price big"><strong>${usd(r.price)}</strong> <s>${usd(r.was)}</s> <span class="off">${Math.round((1 - r.price / r.was) * 100)}% off</span></p>
+        <p class="save">You save ${usd(save)}</p>
+        <p class="meta">Checked ${day(r.checked)}</p>
+        <p class="evidence">Read in: ${escape(r.source)}</p>
+        <p class="links"><a class="btn" href="${escape(r.url)}" rel="noopener" target="_blank">View at ${escape(r.store)} &rarr;</a></p>
+      </article>`;
+    }).join('');
+    return `<section class="compare" aria-label="${escape(c.title)}">
+      <h2><a href="#/deal/${encodeURIComponent(c.dealId)}">${escape(c.title)}</a></h2>
+      <p class="evidence">${escape(c.note)}</p>
+      <div class="compare-grid">${rows}</div>
+    </section>`;
+  }).join('');
+  return `<p><a href="#/">&larr; All deals</a></p>
+  <h1>Compare the same product across stores</h1>
+  <p class="lede">The same product, priced at two stores — so you can see where it is cheapest before you buy. Every price below was read from a named source, with the time it was checked. Prices move on Black Friday; confirm at the store before you buy.</p>
+  ${sections}
+  <p><a class="btn" href="#/">Browse all 35 deals &rarr;</a></p>`;
+}
+
+export function dealPage(d, hasCompare) {
   return `<p><a href="#/">&larr; All deals</a></p>
   <article class="detail">
     <div class="card-top"><span class="store">${escape(d.store)}</span><span class="cat">${escape(d.category)}</span></div>
@@ -96,7 +125,7 @@ export function dealPage(d) {
       <dt>Checked</dt><dd>${day(d.checked)}</dd>
       <dt>Read in</dt><dd>${escape(d.source)}</dd>
     </dl>
-    <p><a class="btn" href="${escape(d.url)}" rel="noopener" target="_blank">Find it at ${escape(d.store)} &rarr;</a></p>
+    <p><a class="btn" href="${escape(d.url)}" rel="noopener" target="_blank">Find it at ${escape(d.store)} &rarr;</a>${hasCompare ? ` <a class="btn secondary" href="#/compare">Compare across stores &rarr;</a>` : ''}</p>
     <p class="note">Prices move on Black Friday. This price was seen at ${day(d.checked)}; confirm it at the store before you buy.</p>
   </article>`;
 }
@@ -137,6 +166,7 @@ export function howPage() {
     <li>9to5Toys (23 Nov) and Benzinga / TradingView (27 Nov)</li>
     <li>Tom's Guide, TechRadar and Redmond Pie live blogs (27 Nov)</li>
     <li>TechResearchOnline, DailyFoxNews and Yahoo Shopping live blogs (25–27 Nov)</li>
+    <li>Mashable Black Friday Apple Watch deals (24 Nov) and the MacRumors live tracker (28 Nov) — for the cross-store comparisons, re-checked 28 Nov</li>
   </ul>
   <p><a class="btn" href="#/">Browse all 35 deals &rarr;</a></p>`;
 }

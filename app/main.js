@@ -3,13 +3,14 @@
 //
 //   #/            the deal list, with search, filters and sort
 //   #/deal/<id>   one deal, with its price, signal and source
+//   #/compare     the same product priced at two stores
 //   #/how         how every deal was checked
 //
 // window.__shotReady is false while a page renders and true once it is on
 // screen, so a screenshot script knows when to capture.
 
-import { deals, meta } from './data.js';
-import { card, dealPage, howPage, list, missing, percentOff, saved } from './views.js';
+import { comparisons, deals, meta } from './data.js';
+import { card, comparePage, dealPage, howPage, list, missing, percentOff, saved } from './views.js';
 
 const app = document.getElementById('app');
 
@@ -72,7 +73,10 @@ function render() {
   if (dealMatch) {
     const found = deals.find((d) => d.id === decodeURIComponent(dealMatch[1]));
     document.title = `${found ? found.title : 'Not found'} | DealHunt`;
-    app.innerHTML = found ? dealPage(found) : missing();
+    app.innerHTML = found ? dealPage(found, comparisons.some((c) => c.dealId === found.id)) : missing();
+  } else if (hash === '#/compare') {
+    document.title = 'Compare across stores | DealHunt';
+    app.innerHTML = comparePage(comparisons);
   } else if (hash === '#/how') {
     document.title = 'How we check | DealHunt';
     app.innerHTML = howPage();

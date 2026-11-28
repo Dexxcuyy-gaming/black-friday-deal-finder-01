@@ -85,6 +85,18 @@ h2 { font-size: 20px; margin: 18px 0 8px; }
 .detail dd { margin: 0; }
 .note { font-size: 14px; color: var(--muted); margin-top: 16px; }
 
+/* Compare across stores */
+.compare { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin: 20px 0 24px; }
+.compare h2 { margin-top: 0; }
+.compare h2 a { color: var(--ink); text-decoration: none; }
+.compare h2 a:hover { color: #0b5cad; text-decoration: underline; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+.compare-row { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; }
+.best { background: var(--green); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; border-radius: 4px; padding: 3px 8px; }
+.best.tie { background: #0b5cad; }
+.btn.secondary { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+.btn.secondary:hover { background: var(--navy); color: #fff; }
+
 /* How page */
 .how { font-size: 16px; }
 .how li { margin-bottom: 8px; }
@@ -102,6 +114,7 @@ footer { border-top: 1px solid var(--line); padding: 18px 20px 28px; color: var(
 @media (max-width: 600px) {
   h1 { font-size: 27px; }
   .grid { grid-template-columns: 1fr; }
+  .compare-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .filters input[type="search"] { width: 100%; }
   .filters label { width: 100%; }

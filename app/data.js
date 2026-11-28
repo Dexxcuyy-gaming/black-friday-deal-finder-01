@@ -11,6 +11,66 @@
 // Signals: NEW LOW = a source calls it a record low / lowest ever.
 // STRONG PRICE = 40%+ off or $200+ saved. ROUTINE SALE = a real discount
 // under 40% off and under $200 saved.
+//
+// Re-checked 28 November 2026: the Apple Watch Series 12 deal was corrected
+// from $329 to $299 (its sources all list $299 as the all-time low), and the
+// comparison rows below were added. Every comparison row carries its own
+// store, price, link, check time and source, same as a deal.
+
+// Same product, priced at two stores: what a shopper saves by checking
+// both. Only products with a verified price at each store are listed here;
+// every row below was read from a named source, and a price that could not
+// be re-confirmed keeps the check time it was first seen at.
+export const comparisons = [
+  {
+    id: 'macbook-air-m5',
+    title: 'Apple MacBook Air 13-inch, M5 chip, 16GB / 512GB',
+    dealId: 'macbook-air-m5',
+    note: 'Amazon is $60 cheaper on the same 16GB / 512GB model. Its $989 is the Midnight finish (The Gadgeteer, 23 Nov) — other finishes cost more. Best Buy’s $1,049 is the price re-checked on Black Friday itself.',
+    rows: [
+      {
+        store: 'Amazon',
+        price: 989,
+        was: 1299,
+        url: 'https://www.amazon.com/s?k=Apple+MacBook+Air+13-inch+M5',
+        checked: '2026-11-28T12:48:00Z',
+        source: '9to5Toys, 23 Nov 2026 — still $989 on the live page, 28 Nov 12:48 UTC',
+      },
+      {
+        store: 'Best Buy',
+        price: 1049,
+        was: 1299,
+        url: 'https://www.bestbuy.com/site/searchpage.jsp?st=MacBook+Air+13-inch+M5',
+        checked: '2026-11-27T13:16:00Z',
+        source: 'BeeBulletin deals table, 27 Nov 2026 — Best Buy release, 17 Nov; re-checked 27 Nov',
+      },
+    ],
+  },
+  {
+    id: 'apple-watch-12',
+    title: 'Apple Watch Series 12, GPS, 42mm',
+    dealId: 'apple-watch-12',
+    note: 'The same all-time-low $299 at both stores — pick the store you prefer. Only select colours are $299, so check your colour before you buy.',
+    rows: [
+      {
+        store: 'Amazon',
+        price: 299,
+        was: 399,
+        url: 'https://www.amazon.com/s?k=Apple+Watch+Series+12+GPS+42mm',
+        checked: '2026-11-28T12:48:00Z',
+        source: '9to5Toys, 23 Nov 2026 — still $299 on the live page, 28 Nov 12:48 UTC; MacRumors live tracker, 28 Nov',
+      },
+      {
+        store: 'Best Buy',
+        price: 299,
+        was: 399,
+        url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Apple+Watch+Series+12+GPS+42mm',
+        checked: '2026-11-28T12:49:00Z',
+        source: 'Mashable Black Friday Apple Watch deals, 24 Nov 2026 — $299 at Amazon, Best Buy and Walmart; still listed on the live page, 28 Nov 12:49 UTC',
+      },
+    ],
+  },
+];
 
 export const meta = {
   checkedAt: '2026-11-27T13:16:00Z',
@@ -259,13 +319,13 @@ export const deals = [
     title: 'Apple Watch Series 12, GPS, 42mm',
     store: 'Amazon',
     category: 'Wearables',
-    price: 329,
+    price: 299,
     was: 399,
     url: 'https://www.amazon.com/s?k=Apple+Watch+Series+12+GPS+42mm',
-    checked: '2026-11-27T13:16:00Z',
-    source: "Redmond Pie, 100+ Black Friday deals, 27 Nov 2026; Neeshu Black Friday guide, 27 Nov 2026",
-    signal: 'ROUTINE SALE',
-    evidence: '$70 off, 18% off — a real cut, but the smallest Watch discount of the day.',
+    checked: '2026-11-28T12:48:00Z',
+    source: '9to5Toys, 23 Nov 2026 (live page, still $299 on 28 Nov); MacRumors live tracker, 28 Nov; MacObserver, 25 Nov — price checked on Amazon 25 Nov',
+    signal: 'NEW LOW',
+    evidence: 'All-time low: $100 off, $299 at Amazon. Best Buy matches $299 — see Compare across stores.',
   },
   {
     id: 'apple-watch-se3',
